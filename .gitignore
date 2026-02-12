@@ -1,0 +1,16 @@
+# Claude Code
+.claude/
+
+# System files
+nul
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temp Word files
+~$*
+
+# Editor files
+*.swp
+*.swo
+*~

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable — Adopte des Abeilles</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600;700&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/honeycomb.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-xl) var(--container-padding);
+      background: var(--color-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .error-page__bee {
+      width: 120px;
+      height: 120px;
+      margin-bottom: var(--space-lg);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .error-page__code {
+      font-family: var(--font-accent);
+      font-size: clamp(5rem, 12vw, 10rem);
+      font-weight: 700;
+      color: var(--color-honey-gold);
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+      opacity: 0.3;
+    }
+    .error-page__title {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h2);
+      color: var(--color-soft-black);
+      margin-bottom: var(--space-sm);
+    }
+    .error-page__text {
+      font-size: var(--fs-body-lg);
+      color: var(--color-earth-brown);
+      max-width: 500px;
+      margin-bottom: var(--space-xl);
+      line-height: var(--lh-body);
+    }
+    .error-page__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="site-header is-scrolled" role="banner">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" class="nav__brand">
+        <img src="assets/images/logo/Logo Adoptedesabeilles-01.png" alt="Adopte des Abeilles — Accueil" class="nav__logo" width="45" height="45">
+        <span class="nav__logo-text">Adopte des Abeilles</span>
+      </a>
+
+      <div class="nav__links" id="nav-menu" role="menubar">
+        <a href="index.html" class="nav__link" role="menuitem">Accueil</a>
+        <a href="parrainage-entreprise.html" class="nav__link" role="menuitem">Parrainage</a>
+        <a href="notre-rucher.html" class="nav__link" role="menuitem">Nos Parrains</a>
+        <a href="index.html#contact" class="nav__link" role="menuitem">Contact</a>
+        <a href="parrainage-entreprise.html#tarifs" class="btn btn--primary btn--sm nav__cta" role="menuitem">Devenir Parrain</a>
+      </div>
+
+      <button class="nav__hamburger" aria-label="Menu de navigation" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__hamburger-line"></span>
+        <span class="nav__hamburger-line"></span>
+        <span class="nav__hamburger-line"></span>
+      </button>
+
+      <div class="nav__overlay" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="error-page">
+      <!-- Animated bee SVG -->
+      <div class="error-page__bee" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="68" rx="24" ry="30" fill="#F5A623"/>
+          <ellipse cx="60" cy="50" rx="18" ry="12" fill="#1A1A1A"/>
+          <ellipse cx="60" cy="74" rx="18" ry="9" fill="#1A1A1A"/>
+          <ellipse cx="36" cy="42" rx="18" ry="9" fill="rgba(255,255,255,0.5)" transform="rotate(-20 36 42)"/>
+          <ellipse cx="84" cy="42" rx="18" ry="9" fill="rgba(255,255,255,0.5)" transform="rotate(20 84 42)"/>
+          <line x1="51" y1="26" x2="42" y2="14" stroke="#1A1A1A" stroke-width="3"/>
+          <line x1="69" y1="26" x2="78" y2="14" stroke="#1A1A1A" stroke-width="3"/>
+          <circle cx="42" cy="11" r="4" fill="#1A1A1A"/>
+          <circle cx="78" cy="11" r="4" fill="#1A1A1A"/>
+          <circle cx="53" cy="45" r="3" fill="white"/>
+          <circle cx="67" cy="45" r="3" fill="white"/>
+        </svg>
+      </div>
+
+      <div class="error-page__code">404</div>
+      <h1 class="error-page__title">Cette page s'est envolée !</h1>
+      <p class="error-page__text">On dirait que nos abeilles ont emporté cette page avec elles. Pas d'inquiétude, retrouvez votre chemin vers notre rucher.</p>
+
+      <div class="error-page__actions">
+        <a href="index.html" class="btn btn--primary btn--lg">Retour à l'accueil</a>
+        <a href="parrainage-entreprise.html" class="btn btn--outline btn--lg">Nos formules</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Consentement aux cookies">
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">Ce site utilise des cookies pour améliorer votre expérience. En poursuivant votre navigation, vous acceptez leur utilisation. <a href="mentions-legales.html#cookies">En savoir plus</a>.</p>
+      <div class="cookie-banner__actions">
+        <button class="btn btn--primary btn--sm" id="cookie-accept">Accepter</button>
+        <button class="btn btn--outline btn--sm" id="cookie-refuse">Refuser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/cookies.js"></script>
+
+</body>
+</html>

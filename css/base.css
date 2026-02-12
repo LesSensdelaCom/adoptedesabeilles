@@ -1,0 +1,112 @@
+/* ============================================
+   Base Typography & Global Styles
+   ============================================ */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-black);
+  background-color: var(--color-cream);
+}
+
+/* --- Headings --- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--color-soft-black);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
+/* --- Paragraphs & Text --- */
+
+p {
+  margin-bottom: var(--space-sm);
+  color: var(--color-black);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.text-lg {
+  font-size: var(--fs-body-lg);
+}
+
+.text-sm {
+  font-size: var(--fs-small);
+}
+
+.text-caption {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-medium-gray);
+}
+
+/* --- Links --- */
+
+a {
+  color: var(--color-honey-gold);
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-amber);
+}
+
+/* --- Section Label (overline text) --- */
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-honey-gold);
+  margin-bottom: var(--space-sm);
+}
+
+/* --- Section Heading --- */
+
+.section-heading {
+  margin-bottom: var(--space-md);
+}
+
+.section-subtitle {
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-light);
+  color: var(--color-earth-brown);
+  margin-top: var(--space-xs);
+}
+
+/* --- Skip Link (Accessibility) --- */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  background: var(--color-honey-gold);
+  color: white;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--border-radius-sm);
+  z-index: 10000;
+  font-weight: var(--fw-semibold);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* --- Selection --- */
+
+::selection {
+  background: var(--color-honey-gold);
+  color: white;
+}

@@ -1,0 +1,67 @@
+# ============================================
+# Adopte des Abeilles — Apache Configuration
+# ============================================
+
+# --- Force HTTPS ---
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Remove www ---
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# --- Redirects from old WordPress URLs ---
+Redirect 301 /entreprise-de-parrainage-de-ruche-06/ /parrainage-entreprise.html
+Redirect 301 /parrainage-de-ruche-par-une-entreprise/ /parrainage-entreprise.html
+Redirect 301 /contact-pour-parrainer-une-ruche/ /index.html#contact
+Redirect 301 /parrainer-une-ruche/ /parrainage-entreprise.html
+Redirect 301 /parrainage-abeilles-par-un-particulier/ /index.html
+
+# --- Compression (Gzip/Brotli) ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# --- Browser Caching ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Images
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # CSS & JS
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+
+  # Fonts
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+
+  # HTML
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# --- Security Headers ---
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Prevent Directory Listing ---
+Options -Indexes
+
+# --- Custom Error Pages ---
+ErrorDocument 404 /404.html
